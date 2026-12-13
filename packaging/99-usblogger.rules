@@ -1,0 +1,2 @@
+# Assign /dev/usblogger to the usblogger system group with 0660 permissions
+KERNEL=="usblogger", SUBSYSTEM=="usblogger", GROUP="usblogger", MODE="0660"

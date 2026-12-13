@@ -1,0 +1,37 @@
+[Unit]
+Description=Enterprise Linux USB Telemetry & Security Enforcement Daemon
+Documentation=https://github.com/by3lish/usblogmaster
+After=systemd-udevd.service systemd-modules-load.service local-fs.target
+Wants=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/usbloggerd -c /etc/usblogger/usblogger.conf -d /dev/usblogger
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3s
+
+# Privilege and Filesystem Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=CAP_SYS_ADMIN
+AmbientCapabilities=CAP_SYS_ADMIN
+
+# Explicit Write Paths
+LogsDirectory=usblogger
+LogsDirectoryMode=0750
+ReadWritePaths=/var/log/usblogger
+ReadOnlyPaths=/etc/usblogger /usr/share
+
+[Install]
+WantedBy=multi-user.target
